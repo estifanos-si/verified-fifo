@@ -1,0 +1,29 @@
+[tasks]
+bmc plain
+bmc-bug bmc plain_bug
+cover plain
+prove
+pdr prove
+
+[options]
+bmc: mode bmc
+cover: mode cover
+prove: mode prove
+depth 8
+
+[engines]
+pdr:  abc pdr
+~pdr: smtbmc z3
+
+[script]
+read_verilog -formal -sv fifo_spec.sv
+plain_bug: read_verilog -formal -sv fifo_bug.sv
+plain: read_verilog -formal -sv fifo_fixed.sv
+prove: read_verilog -formal -sv fifo_fixed.sv
+prep -top fifo
+
+[files]
+fifo_fixed.sv
+fifo_bug.sv
+formal.svh
+fifo_spec.sv

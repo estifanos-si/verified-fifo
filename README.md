@@ -1,4 +1,4 @@
-# Verify a two-entry hardware FIFO
+# Verified two-entry hardware FIFO
 
 A producer sends bytes to a consumer through a two-entry queue. The specification is provided below, which is inturn turned into a clocked assertion, used a model checker to find an error, repaired the hardware, and proved that it presents bytes in order. `fifo_bug.sv` contains a bug (lines 27 - 30), the counterexample found by bounded model checking is in the folder `counterexample/` which contains a simulation file vcd and an explanation.
 
@@ -40,4 +40,4 @@ sh run.sh pdr
 
 ## Files
 
-`fifo.sv` is the hardware. `formal.svh` is the harness that declares the environment and properties. `fifo.sby` selects the proof task and solver. Read the two reset assertions in the harness before editing `exercise.svh`. That file already sits inside a rising-edge block.
+`fifo_fixed.sv` is the hardware with the fixed bugs. `formal.svh` is the harness that declares the environment and properties. `fifo.sby` selects the proof task and solver. Read the two reset assertions in the harness before editing `exercise.svh`. That file already sits inside a rising-edge block.
